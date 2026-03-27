@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>globbin.se</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a2e;
+            padding: 2rem;
+        }
+
+        h1 {
+            color: #eee;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+
+        .projects {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .project-button {
+            display: block;
+            padding: 2rem 3rem;
+            font-size: 1.4rem;
+            font-weight: 500;
+            text-align: center;
+            text-decoration: none;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-button:active {
+            transform: translateY(0);
+        }
+
+        .marvel {
+            background: linear-gradient(135deg, #e62429, #b91c1c);
+        }
+
+        .plum-island {
+            background: linear-gradient(135deg, #4a5568, #2d3748);
+        }
+
+        .gameboxes {
+            background: linear-gradient(135deg, #3182ce, #2563eb);
+        }
+    </style>
+</head>
+<body>
+    <h1>globbin.se</h1>
+    <div class="projects">
+        <a href="https://globbin.se/marvel-legendary/" class="project-button marvel">Marvel Legendary Score Board</a>
+        <a href="https://globbin.se/plum-island-horror/" class="project-button plum-island">Plum Island Horror</a>
+        <a href="https://globbin.se/gameboxes/" class="project-button gameboxes">Gameboxes</a>
+    </div>
+</body>
+</html>
