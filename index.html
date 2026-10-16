@@ -1,84 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>globbin.se</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>globbin.se</title>
+<meta name="description" content="Egna verktyg för brädspel, miniatyrer och film.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151724'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f5b942' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23f5b942'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #0f1019;
+    --panel: #171926;
+    --panel-2: #1e2131;
+    --line: #2a2e42;
+    --text: #eceef5;
+    --muted: #9095ab;
+    --gold: #f5b942;
+    --display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+    --body: 'Barlow', 'Segoe UI', Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: var(--body);
+    background:
+        radial-gradient(1200px 500px at 50% -200px, rgba(245, 185, 66, .10), transparent 70%),
+        var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 56px 20px 40px; }
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #1a1a2e;
-            padding: 2rem;
-        }
+header { margin-bottom: 44px; }
+.logo {
+    font-family: var(--display); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(2.8rem, 9vw, 4.4rem); line-height: .95; letter-spacing: .01em;
+}
+.logo span { color: var(--gold); }
+header p { color: var(--muted); margin-top: 10px; font-size: 1.05rem; }
 
-        h1 {
-            color: #eee;
-            margin-bottom: 3rem;
-            font-size: 2.5rem;
-            font-weight: 300;
-        }
+section { margin-bottom: 38px; }
+h2 {
+    font-family: var(--display); font-weight: 700; text-transform: uppercase;
+    font-size: .95rem; letter-spacing: .14em; color: var(--muted);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+}
+h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 
-        .projects {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            width: 100%;
-            max-width: 400px;
-        }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.card {
+    --c: var(--gold);
+    position: relative; display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px 20px 18px 18px; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; transition: transform .15s, border-color .15s, background .15s;
+}
+.card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c); }
+.card:hover { transform: translateY(-2px); border-color: var(--c); background: var(--panel-2); }
+.icon {
+    flex: none; width: 46px; height: 46px; border-radius: 10px;
+    display: grid; place-items: center; font-size: 1.45rem;
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+}
+.txt { min-width: 0; }
+.card h3 {
+    font-family: var(--display); font-weight: 800; text-transform: uppercase;
+    font-size: 1.4rem; line-height: 1.1; letter-spacing: .01em;
+}
+.card p { color: var(--muted); font-size: .93rem; margin-top: 4px; }
+.url { display: block; margin-top: 8px; font-size: .78rem; color: var(--c); overflow-wrap: anywhere; }
+.arrow { margin-left: auto; align-self: center; color: var(--muted); font-size: 1.2rem; transition: transform .15s, color .15s; }
+.card:hover .arrow { transform: translateX(3px); color: var(--c); }
 
-        .project-button {
-            display: block;
-            padding: 2rem 3rem;
-            font-size: 1.4rem;
-            font-weight: 500;
-            text-align: center;
-            text-decoration: none;
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+footer { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 10px; }
 
-        .project-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .project-button:active {
-            transform: translateY(0);
-        }
-
-        .marvel {
-            background: linear-gradient(135deg, #e62429, #b91c1c);
-        }
-
-        .plum-island {
-            background: linear-gradient(135deg, #4a5568, #2d3748);
-        }
-
-        .gameboxes {
-            background: linear-gradient(135deg, #3182ce, #2563eb);
-        }
-    </style>
+@media (max-width: 500px) {
+    .wrap { padding: 36px 16px 32px; }
+    .grid { grid-template-columns: 1fr; }
+    .arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
 </head>
 <body>
-    <h1>globbin.se</h1>
-    <div class="projects">
-        <a href="https://globbin.se/marvel-legendary/" class="project-button marvel">Marvel Legendary Score Board</a>
-        <a href="https://globbin.se/plum-island-horror/" class="project-button plum-island">Plum Island Horror</a>
-        <a href="https://globbin.se/gameboxes/" class="project-button gameboxes">Gameboxes</a>
-    </div>
+<div class="wrap">
+    <header>
+        <div class="logo">globbin<span>.se</span></div>
+        <p>Egna verktyg för brädspel, miniatyrer och film.</p>
+    </header>
+
+    <!-- Add a project: copy a card, change href, colour (--c), icon, name and text. -->
+    <section>
+        <h2>Brädspel</h2>
+        <div class="grid">
+            <a class="card" href="/legendary/" style="--c:#e62429">
+                <span class="icon" aria-hidden="true">🦸</span>
+                <div class="txt"><h3>Legendary</h3>
+                    <p>Resultat, poäng och kortbetyg för alla Legendary-spel.</p>
+                    <span class="url">globbin.se/legendary</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="card" href="/scoretracker/" style="--c:#3ccf7a">
+                <span class="icon" aria-hidden="true">🎲</span>
+                <div class="txt"><h3>Scoretracker</h3>
+                    <p>Mobilvänlig poängräknare, runda för runda.</p>
+                    <span class="url">globbin.se/scoretracker</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="card" href="/turn-sequence-cards/" style="--c:#45a7f5">
+                <span class="icon" aria-hidden="true">🃏</span>
+                <div class="txt"><h3>Turn Sequence Cards</h3>
+                    <p>Ett kort per steg i spelrundan, så att reglerna sitter snabbare.</p>
+                    <span class="url">globbin.se/turn-sequence-cards</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="card" href="/plum-island-horror/" style="--c:#8fa3bf">
+                <span class="icon" aria-hidden="true">🏝️</span>
+                <div class="txt"><h3>Plum Island Horror</h3>
+                    <p>Spårhållare för The Plum Island Horror.</p>
+                    <span class="url">globbin.se/plum-island-horror</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="card" href="/gameboxes/" style="--c:#f5b942">
+                <span class="icon" aria-hidden="true">📦</span>
+                <div class="txt"><h3>Spelsamling</h3>
+                    <p>Inventering av brädspelssamlingen.</p>
+                    <span class="url">globbin.se/gameboxes</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <h2>Miniatyrer</h2>
+        <div class="grid">
+            <a class="card" href="/necromunda-gang-manager/" style="--c:#d9843f">
+                <span class="icon" aria-hidden="true">⚔️</span>
+                <div class="txt"><h3>Necromunda Gang Manager</h3>
+                    <p>Gäng, fighters, utrustning och kassa.</p>
+                    <span class="url">globbin.se/necromunda-gang-manager</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="card" href="/miniatures-projects/" style="--c:#b07cf2">
+                <span class="icon" aria-hidden="true">🖌️</span>
+                <div class="txt"><h3>Miniature Projects</h3>
+                    <p>Målningsstatus för figurer och gäng.</p>
+                    <span class="url">globbin.se/miniatures-projects</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <h2>Film</h2>
+        <div class="grid">
+            <a class="card" href="/filmtips/" style="--c:#ef6fa0">
+                <span class="icon" aria-hidden="true">🎬</span>
+                <div class="txt"><h3>Filmtips</h3>
+                    <p>Håll koll på sedda filmer och få förslag utifrån din smak.</p>
+                    <span class="url">globbin.se/filmtips</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+
+    <footer>globbin.se</footer>
+</div>
 </body>
 </html>
